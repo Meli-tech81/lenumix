@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<!-- Lenumix - © 2026 Mameli Traversi · SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#6d28d9">
+<meta name="apple-mobile-web-app-title" content="Lenumix">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="aspetto.css">
+<script src="aspetto.js"></script>
+<title>Guida · Lenumix</title>
+<meta name="description" content="Come cifrare (criptare) e decifrare testi e file con Lenumix, condividerli dallo smartphone e aprire un messaggio ricevuto.">
+<link rel="canonical" href="https://www.lenumix.com/guida.html">
+<link rel="alternate" hreflang="it" href="https://www.lenumix.com/guida.html">
+<link rel="alternate" hreflang="en" href="https://www.lenumix.com/en/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://www.lenumix.com/guida.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Lenumix">
+<meta property="og:title" content="Guida · Lenumix">
+<meta property="og:description" content="Come cifrare (criptare) e decifrare testi e file con Lenumix, condividerli dallo smartphone e aprire un messaggio ricevuto.">
+<meta property="og:url" content="https://www.lenumix.com/guida.html">
+<meta property="og:image" content="https://www.lenumix.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lenumix - cifra testi e file nel browser">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28">Lenumix</a>
+<nav aria-label="Principale">
+<a href="index.html" class="home">Home</a>
+<a href="guida.html" aria-current="page">Guida</a>
+<a href="sicurezza.html">Sicurezza</a>
+<a href="progetto.html">Progetto</a>
+<a href="donazioni.html">Donazioni</a>
+<a href="contatti.html">Contatti</a>
+</nav>
+<div class="strumenti"><a class="lang" href="en/guide.html" hreflang="en" lang="en" title="English version" aria-label="EN, English version">EN</a></div>
+</header>
+<main id="contenuto" tabindex="-1">
+<h1>Guida</h1>
+<p class="lead">Come cifrare, aprire e mandare un messaggio, come installare Lenumix e le domande più comuni.</p>
+
+<h2>Come funziona</h2>
+<p>Lenumix cifra un testo o un file con una password, direttamente nel browser: niente viene inviato in rete. Chi lo riceve lo legge solo con la stessa password.</p>
+
+<h3>Cifrare un testo</h3>
+<ul class="plain">
+<li>Nella scheda <strong>Cifra</strong> scrivi o incolla il testo.</li>
+<li>Scegli una password di almeno 12 caratteri, meglio una frase lunga, e premi <strong>Cifra</strong>.</li>
+<li>Compare il <strong>messaggio da inviare</strong>: una riga di istruzioni e un link con il testo cifrato. Puoi copiarlo, condividerlo o salvarlo come file <code>.crp</code>. La password non c’è.</li>
+</ul>
+
+<h3>Cifrare un file</h3>
+<ul class="plain">
+<li>Premi <strong>Oppure scegli un file</strong>: Word, PDF, foto, qualsiasi tipo fino a 150 MB.</li>
+<li>Inserisci la password e premi <strong>Cifra</strong>.</li>
+<li>Premi <strong>Salva .crp</strong> per salvarlo, o <strong>Condividi</strong> per mandarlo.</li>
+</ul>
+
+<h3>Decifrare</h3>
+<ul class="plain">
+<li>Se hai ricevuto un <strong>link</strong>, aprilo: compare il riquadro <strong>Hai ricevuto un messaggio cifrato</strong>.</li>
+<li>Altrimenti vai nella scheda <strong>Decifra</strong> e incolla il messaggio (anche tutto, con la riga di istruzioni) o scegli il file ricevuto, <code>.crp</code> o <code>.txt</code>.</li>
+<li>Inserisci la password e premi <strong>Decifra</strong>.</li>
+<li>Se non si apre, controlla la password (maiuscole e spazi contano). Se ancora non va, il messaggio forse è arrivato incompleto: fattelo rimandare.</li>
+<li>Se incolli per sbaglio un messaggio cifrato nella scheda <strong>Cifra</strong>, compare <strong>Passa a Decifra</strong>.</li>
+</ul>
+
+<h2 id="condividere">Mandare un messaggio o un file</h2>
+<p>Dopo aver cifrato, <strong>Condividi</strong> apre il menu del telefono (o del computer, se c’è) e scegli WhatsApp, Telegram, email o un’altra app.</p>
+<ul class="plain">
+<li><strong>Un testo</strong> parte come messaggio, con la riga di istruzioni e il link. Se il testo è lungo il link non ci sta: parte il testo cifrato e conviene mandare il file.</li>
+<li><strong>Un file</strong> parte come allegato <code>.crp</code>, con due righe che spiegano come aprirlo (alcune app mostrano solo il file).</li>
+<li><strong>La password</strong> mandala a parte: a voce, con una telefonata o su un’altra app.</li>
+</ul>
+
+<h3 id="problemi">Se Condividi non funziona</h3>
+<p>Su telefoni o browser vecchi, e su molti computer, la condivisione non c’è: il pulsante appare spento e, se lo tocchi, un avviso spiega cosa fare. Alcune app poi non accettano i file <code>.crp</code>. In questi casi:</p>
+<ul class="plain">
+<li><strong>Per un testo:</strong> premi <strong>Copia</strong> e incollalo dove vuoi.</li>
+<li><strong>Per un file:</strong> premi <strong>Salva .crp</strong> e allegalo dall’app, con la graffetta.</li>
+<li><strong>Se il telefono rifiuta il .crp:</strong> l’avviso propone <strong>Condividi come file .txt</strong>. È lo stesso contenuto, un po’ più pesante. Chi lo riceve lo apre dalla scheda <strong>Decifra</strong> così com’è, senza rinominarlo.</li>
+<li>Oppure aggiorna il browser o provane un altro (Safari su iPhone, Chrome su Android).</li>
+</ul>
+
+<h2 id="app">Installare Lenumix come app</h2>
+<p>Puoi avere Lenumix sul telefono o sul computer con la sua icona, come un’app. Non passa dallo store: è il sito stesso, che dopo la prima visita funziona anche offline e si aggiorna da solo.</p>
+<ul class="plain">
+<li><strong>Android (Chrome, Edge, Brave):</strong> nel menu del browser, <strong>Installa app</strong> o <strong>Aggiungi a schermata Home</strong>.</li>
+<li><strong>iPhone e iPad (Safari):</strong> <strong>Condividi</strong>, poi <strong>Aggiungi alla schermata Home</strong>.</li>
+<li><strong>Computer (Chrome, Edge):</strong> l’icona di installazione nella barra degli indirizzi, o <strong>Installa Lenumix</strong> nel menu.</li>
+</ul>
+<p>Su computer con Chrome o Edge l’app apre i file <code>.crp</code> con un doppio clic (o con «Apri con»), già nella scheda <strong>Decifra</strong>. La prima volta il browser chiede il permesso. Installata, Lenumix lavora come il sito: tutto resta sul dispositivo.</p>
+
+<h2 id="aspetto">Leggere meglio la pagina</h2>
+<p>Con il pulsante <strong>Aa</strong> in alto scegli il tema (chiaro, scuro, alto contrasto) e ingrandisci il testo fino al 150%. Altro in <a href="accessibilita.html">Accessibilità</a>.</p>
+
+<h2>Qualche consiglio</h2>
+<ul class="plain">
+<li>La prima volta prova con un testo breve, per vedere se chi riceve riesce ad aprirlo.</li>
+<li>Per file molto grandi usa un computer: i telefoni vecchi possono bloccarsi.</li>
+<li>L’indirizzo deve cominciare con «https»: senza, il browser non permette di cifrare.</li>
+<li>Come scegliere la password: <a href="sicurezza.html#password">La password</a>. Come funziona la protezione e i suoi limiti: <a href="sicurezza.html">Sicurezza e privacy</a>.</li>
+</ul>
+
+<h2 id="domande">Domande frequenti</h2>
+<h3>Ho perso la password, posso recuperare il contenuto?</h3>
+<p>No. La password non viene salvata da nessuna parte. Se temi di dimenticarla, tienila in un gestore di password.</p>
+<h3>Chi riceve deve installare qualcosa?</h3>
+<p>No, basta un browser. Apre il link, oppure va su lenumix.com e sceglie il file nella scheda <strong>Decifra</strong>.</p>
+<h3>Lenumix può leggere i miei messaggi?</h3>
+<p>No. Niente arriva al server, nemmeno quando si apre un link: <a href="sicurezza.html#link">ecco perché</a>.</p>
+<h3>Funziona senza connessione?</h3>
+<p>Sì, se lo <a href="#app">installi come app</a> e l’hai aperto almeno una volta.</p>
+<h3>Posso usarlo per lavoro?</h3>
+<p>Per cose personali sì. Per dati aziendali, sanitari o legali servono strumenti certificati: <a href="sicurezza.html#limiti">vedi i limiti</a>.</p>
+<h3>Quanto costa?</h3>
+<p>Niente, e non ci sono pubblicità. Se vuoi puoi fare una <a href="donazioni.html">donazione</a>.</p>
+
+<p><a class="cta" href="index.html">Prova lo strumento</a></p>
+</main>
+<footer>
+<p>Testi, file e password restano sul tuo dispositivo.</p>
+<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="progetto.html#novita">v4.15 &middot; Novità</a> &middot; <a href="progetto.html#licenza">Software libero AGPL-3.0</a> &middot; <a href="accessibilita.html">Accessibilità</a> &middot; <a href="contatti.html">Contatti e credits</a></p>
+</footer>
+</div>
+<script src="pwa.js" defer></script>
+</body>
+</html>

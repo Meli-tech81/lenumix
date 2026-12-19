@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<!-- Lenumix - © 2026 Mameli Traversi · SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#6d28d9">
+<meta name="apple-mobile-web-app-title" content="Lenumix">
+<link rel="stylesheet" href="../site.css">
+<link rel="stylesheet" href="../aspetto.css">
+<script src="../aspetto.js"></script>
+<title>Security and privacy · Lenumix</title>
+<meta name="description" content="How Lenumix encrypts and protects texts and files: algorithms, the .crp format, privacy notice, passwords, limits and when not to use it.">
+<link rel="canonical" href="https://www.lenumix.com/en/security.html">
+<link rel="alternate" hreflang="it" href="https://www.lenumix.com/sicurezza.html">
+<link rel="alternate" hreflang="en" href="https://www.lenumix.com/en/security.html">
+<link rel="alternate" hreflang="x-default" href="https://www.lenumix.com/sicurezza.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:site_name" content="Lenumix">
+<meta property="og:title" content="Security and privacy · Lenumix">
+<meta property="og:description" content="How Lenumix encrypts and protects texts and files: algorithms, the .crp format, privacy notice, passwords, limits and when not to use it.">
+<meta property="og:url" content="https://www.lenumix.com/en/security.html">
+<meta property="og:image" content="https://www.lenumix.com/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lenumix - encrypt texts and files in your browser">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="salta" href="#contenuto">Skip to content</a>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html"><img src="../favicon.svg" alt="" width="28" height="28">Lenumix</a>
+<nav aria-label="Main">
+<a href="index.html" class="home">Home</a>
+<a href="guide.html">Guide</a>
+<a href="security.html" aria-current="page">Security</a>
+<a href="project.html">Project</a>
+<a href="donate.html">Donate</a>
+<a href="contact.html">Contact</a>
+</nav>
+<div class="strumenti"><a class="lang" href="../sicurezza.html" hreflang="it" lang="it" title="Versione italiana" aria-label="IT, versione italiana">IT</a></div>
+</header>
+<main id="contenuto" tabindex="-1">
+<h1>Security and privacy</h1>
+<p class="lead">What happens to your data, how it is protected and what Lenumix cannot do.</p>
+
+<h2>In short</h2>
+<ul class="plain">
+<li><strong>Everything stays on your device.</strong> Texts, files and passwords are processed by the browser and are not sent over the network.</li>
+<li><strong>Public standards.</strong> AES-256-GCM to encrypt, PBKDF2-SHA256 to derive the key from the password.</li>
+<li><strong>Without the password nothing can be recovered</strong>, not even by the author.</li>
+<li><strong>For personal use.</strong> Not suitable for data covered by legal obligations: <a href="#limits">see the limits</a>.</li>
+</ul>
+
+<h2 id="privacy">Privacy</h2>
+<p>The site uses no cookies, tracking, advertising or external services.</p>
+<p>Like every website, the server records some technical data about visits (the logs), for example the IP address and the pages requested. The hosting provider manages them for the operation and security of the server. Texts, files and passwords are not in them, because they never reach the server.</p>
+<p>Since version 4.14 the theme and text size chosen with <strong>Aa</strong> are remembered in your browser (local storage, not a cookie). They are not personal data and are not sent anywhere. They are cleared by going back to “Automatic” and 100%, or by clearing the site’s data.</p>
+<p>Since version 4.15 every page contains a rule (Content-Security-Policy) that forbids the browser to send data to any address and to run files that do not belong to the site. You can check it in the developer tools.</p>
+<p>If you install Lenumix as an app, the device keeps a copy of the pages to use them without a connection. Texts, files and passwords are not saved.</p>
+<p>If you write to <a href="mailto:info@lenumix.com">info@lenumix.com</a>, your address and message are used only to reply to you. Donations go through Ko-fi, which has its own rules: see <a href="donate.html">Donate</a>.</p>
+
+<h2 id="links">Links to encrypted messages</h2>
+<p class="note">Since version 4.9.</p>
+<ul class="plain">
+<li><strong>The content does not reach the server.</strong> In a link like <code>https://www.lenumix.com/en/#…</code> the encrypted content is after the <code>#</code>, a part of the address that the browser does not send. So it does not end up in the logs.</li>
+<li><strong>The password is not in the link</strong>, only the encrypted content.</li>
+<li><strong>The link stays wherever you send it</strong>: in the chat, in the email and in the history of whoever opens it. Lenumix removes it from the address bar as soon as it reads it.</li>
+<li>Texts that are too long do not become a link: the encrypted text is sent instead, to be pasted into the Decrypt tab.</li>
+</ul>
+
+<h2 id="technical">Technical details</h2>
+<ul class="cards">
+<li><strong>Encryption</strong>AES-256-GCM, which encrypts and checks that the content has not been modified.</li>
+<li><strong>Key from the password</strong>PBKDF2 with SHA-256 and 600,000 iterations, to slow down anyone trying to guess the password. The password is normalised (Unicode NFC), so a phrase with accented letters gives the same key on every device.</li>
+<li><strong>Random values</strong>For each encryption, a 16-byte salt and a 12-byte initialisation vector, from the browser’s secure generator. The same text with the same password gives a different result every time.</li>
+<li><strong>Browser functions</strong>The cryptography is the browser’s own (Web Crypto). No third-party libraries and no hand-written cryptography.</li>
+<li><strong>Integrity</strong>Header and content are authenticated together. With the wrong password, or a single changed byte, decryption fails and nothing is shown.</li>
+</ul>
+
+<h3 id="format">The .crp format</h3>
+<p>A <code>.crp</code> file contains, in order:</p>
+<ul class="plain">
+<li><code>CRP4</code>: 4 identification bytes;</li>
+<li>format version: 1 byte (currently 1);</li>
+<li>PBKDF2 iterations: 4 bytes;</li>
+<li>salt: 16 bytes;</li>
+<li>initialisation vector (IV): 12 bytes;</li>
+<li>encrypted data with the AES-GCM authentication tag (16 bytes at the end).</li>
+</ul>
+<p>The first 37 bytes (up to the IV) are authenticated. Once decrypted, the content is: metadata length (4 bytes), metadata in JSON (type, and for files name and type) and the data. This is why the original file name cannot be seen from the <code>.crp</code>. Encrypted text, links and <code>.txt</code> files contain the same bytes as the <code>.crp</code> in Base64 (Base64URL in the link). The format has not changed since 4.9: content encrypted with earlier versions opens as before.</p>
+
+<h2 id="password">The password</h2>
+<ul class="plain">
+<li>It needs <strong>at least 12 characters</strong> (since version 4.7). A <strong>long phrase</strong> of several words is better than one word with a few numbers.</li>
+<li>Do not use a password you already use elsewhere: if it is discovered there, it no longer protects anything here either.</li>
+<li>Send it to the recipient on a <strong>different channel</strong> from the message.</li>
+<li>Lenumix does not store it and cannot recover it.</li>
+</ul>
+
+<h2 id="limits">When to use it and when not to</h2>
+<ul class="plain">
+<li><strong>It hides the content, not the fact that it exists.</strong> Someone who sees a <code>.crp</code> file cannot read it, but knows it is there and how big it is.</li>
+<li><strong>It does not protect against an infected device.</strong> A virus or a keylogger can steal the password before the text is encrypted.</li>
+<li><strong>The browser matters.</strong> Keep it up to date and, before typing the password, even when you open a link, check that the address is <code>www.lenumix.com</code> over HTTPS.</li>
+<li><strong>No warranty.</strong> Lenumix is provided as it is. Users are responsible for how they use it and for keeping passwords and encrypted files.</li>
+<li><strong>It is not certified software.</strong> Business, health or legal data, or data covered by GDPR or professional secrecy, need certified tools.</li>
+</ul>
+
+<h2 id="verify">Can it be checked?</h2>
+<p>No outside expert has carried out a security audit of Lenumix yet. The code is public, though: the encryption engine is in <a href="../lenumix.js">lenumix.js</a> and the format is described above. Since version 4.10 it is free software (<a href="project.html#license">GNU AGPL-3.0</a>), so anyone can study and modify it. If you find a mistake or a weak point, write to <a href="mailto:info@lenumix.com">info@lenumix.com</a>.</p>
+
+<p><a class="cta" href="index.html">Try the tool</a></p>
+</main>
+<footer>
+<p>Texts, files and passwords stay on your device.</p>
+<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="project.html#news">v4.15 &middot; What’s new</a> &middot; <a href="project.html#license">Free software AGPL-3.0</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact and credits</a></p>
+</footer>
+</div>
+<script src="../pwa.js" defer></script>
+</body>
+</html>

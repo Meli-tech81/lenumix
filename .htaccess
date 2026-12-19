@@ -1,0 +1,21 @@
+DirectoryIndex index.html
+
+# Il file LICENSE (senza estensione) va mostrato come testo nel browser
+<Files "LICENSE">
+  ForceType "text/plain; charset=utf-8"
+</Files>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|svg|js|json)$">
+    Header set Cache-Control "no-cache"
+    Header unset Expires
+  </FilesMatch>
+</IfModule>
+
+# Stessa CSP del meta nelle pagine, più frame-ancestors (il meta non lo supporta): il sito non si può incorniciare in altri siti
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Content-Security-Policy "default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
+  </FilesMatch>
+</IfModule>
+

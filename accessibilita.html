@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- Lenumix - © 2026 Mameli Traversi · SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#6d28d9">
+<meta name="apple-mobile-web-app-title" content="Lenumix">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="aspetto.css">
+<script src="aspetto.js"></script>
+<title>Accessibilità · Lenumix</title>
+<meta name="description" content="Come Lenumix si adatta a chi vede poco, usa la tastiera o un lettore di schermo: tema ad alto contrasto, testo più grande, stato di conformità e come segnalare un problema.">
+<link rel="canonical" href="https://www.lenumix.com/accessibilita.html">
+<link rel="alternate" hreflang="it" href="https://www.lenumix.com/accessibilita.html">
+<link rel="alternate" hreflang="en" href="https://www.lenumix.com/en/accessibility.html">
+<link rel="alternate" hreflang="x-default" href="https://www.lenumix.com/accessibilita.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Lenumix">
+<meta property="og:title" content="Accessibilità · Lenumix">
+<meta property="og:description" content="Come Lenumix si adatta a chi vede poco, usa la tastiera o un lettore di schermo: tema ad alto contrasto, testo più grande, stato di conformità e come segnalare un problema.">
+<meta property="og:url" content="https://www.lenumix.com/accessibilita.html">
+<meta property="og:image" content="https://www.lenumix.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lenumix - cifra testi e file nel browser">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28">Lenumix</a>
+<nav aria-label="Principale">
+<a href="index.html" class="home">Home</a>
+<a href="guida.html">Guida</a>
+<a href="sicurezza.html">Sicurezza</a>
+<a href="progetto.html">Progetto</a>
+<a href="donazioni.html">Donazioni</a>
+<a href="contatti.html">Contatti</a>
+</nav>
+<div class="strumenti"><a class="lang" href="en/accessibility.html" hreflang="en" lang="en" title="English version" aria-label="EN, English version">EN</a></div>
+</header>
+<main id="contenuto" tabindex="-1">
+<h1>Accessibilità</h1>
+<p class="lead">Cosa si può fare per leggere e usare meglio Lenumix: con poca vista, solo con la tastiera o con un lettore di schermo.</p>
+
+<h2 id="aspetto">Tema e dimensione del testo</h2>
+<p>Il pulsante <strong>Aa</strong> in alto, accanto al menu, apre due impostazioni:</p>
+<ul class="plain">
+<li><strong>Tema.</strong> <em>Automatico</em> segue il dispositivo. Puoi anche scegliere <em>Chiaro</em>, <em>Scuro</em> o <em>Alto contrasto</em> (testo bianco su nero, colori più forti, link sottolineati).</li>
+<li><strong>Dimensione del testo.</strong> <strong>A−</strong> e <strong>A+</strong> vanno dal 100% al 150%, <strong>Normale</strong> torna all’inizio.</li>
+</ul>
+<p>La scelta vale per tutte le pagine e resta in questo browser, senza cookie (<a href="sicurezza.html#privacy">dettagli</a>).</p>
+<p>Funziona anche lo zoom del browser (<kbd>Ctrl</kbd> e <kbd>+</kbd> sul computer, due dita sul telefono): fino al 400% non serve scorrere di lato.</p>
+
+<h2 id="tastiera">Tastiera e lettori di schermo</h2>
+<ul class="plain">
+<li>Si usa tutto senza mouse: <kbd>Tab</kbd> per spostarsi, <kbd>Invio</kbd> o spazio per premere. L’elemento attivo è sempre evidenziato.</li>
+<li>Il primo <kbd>Tab</kbd> mostra <strong>Salta al contenuto</strong>, per saltare il menu.</li>
+<li>Tra le schede <strong>Cifra</strong> e <strong>Decifra</strong> ci si sposta anche con le frecce.</li>
+<li>Ogni campo ha la sua etichetta, e i messaggi come «cifrato» o «password errata» vengono letti dai lettori di schermo.</li>
+</ul>
+
+<h2 id="stato">Stato di conformità</h2>
+<p>Il riferimento è il livello AA delle <abbr title="Web Content Accessibility Guidelines">WCAG</abbr> 2.1, lo stesso della norma europea EN 301 549. Per un sito come questo la legge non obbliga a farlo: è una scelta dell’autore.</p>
+<p>L’autore ha fatto la verifica il 19 dicembre 2026 sulla versione 4.15, in italiano e in inglese: controllo automatico di tutte le pagine nei temi chiaro, scuro e alto contrasto, e prove a mano con tastiera, zoom e testo grande. Non sono rimasti problemi aperti. Manca ancora una verifica esterna e una prova con persone che usano tecnologie assistive: se puoi farla, scrivi.</p>
+<p><strong>Limiti noti.</strong></p>
+<ul class="plain">
+<li>Testo cifrato e link sono sequenze di caratteri senza senso e un lettore di schermo li legge lettera per lettera. Meglio usare <strong>Copia</strong> e <strong>Condividi</strong>.</li>
+<li>Le donazioni passano da Ko-fi, un sito esterno: la sua accessibilità non dipende da Lenumix.</li>
+</ul>
+
+<h2 id="segnala">Segnala un problema</h2>
+<p>Se qualcosa non si legge o non funziona, scrivi a <a href="mailto:info@lenumix.com?subject=Accessibilit%C3%A0">info@lenumix.com</a> dicendo pagina, dispositivo, browser ed eventuale lettore di schermo o ausilio. Non mandare password o contenuti cifrati.</p>
+<p class="note">Pagina aggiornata il 19 dicembre 2026 (versione 4.15).</p>
+</main>
+<footer>
+<p>Testi, file e password restano sul tuo dispositivo.</p>
+<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="progetto.html#novita">v4.15 &middot; Novità</a> &middot; <a href="progetto.html#licenza">Software libero AGPL-3.0</a> &middot; <a href="contatti.html">Contatti e credits</a></p>
+</footer>
+</div>
+<script src="pwa.js" defer></script>
+</body>
+</html>

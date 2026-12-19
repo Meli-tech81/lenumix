@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- Lenumix v4.15 - © 2026 Mameli Traversi · SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#6d28d9">
+<meta name="apple-mobile-web-app-title" content="Lenumix">
+<title>Lenumix – Encrypt texts and files in your browser, free and without tracking</title>
+<meta name="description" content="Encrypt texts and files with a password, right in your browser, with public standards (AES-256-GCM). Free, no ads and no tracking.">
+<link rel="canonical" href="https://www.lenumix.com/en/">
+<link rel="alternate" hreflang="it" href="https://www.lenumix.com/">
+<link rel="alternate" hreflang="en" href="https://www.lenumix.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.lenumix.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="it_IT">
+<meta property="og:site_name" content="Lenumix">
+<meta property="og:title" content="Lenumix - encrypt texts and files in your browser">
+<meta property="og:description" content="Encrypt texts and files with a password, right in your browser, with public standards (AES-256-GCM). Free, no ads and no tracking.">
+<meta property="og:url" content="https://www.lenumix.com/en/">
+<meta property="og:image" content="https://www.lenumix.com/og-image-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lenumix - encrypt texts and files in your browser">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lenumix",
+  "url": "https://www.lenumix.com/en/",
+  "description": "Encrypt texts and files with a password, right in your browser, with public standards (AES-256-GCM). Free, no ads and no tracking.",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Any system with a modern browser",
+  "browserRequirements": "Requires an up-to-date browser with Web Crypto, over HTTPS",
+  "inLanguage": "en",
+  "isAccessibleForFree": true,
+  "softwareVersion": "4.15",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+  "license": "https://www.lenumix.com/LICENSE",
+  "author": {"@type": "Person", "name": "Mameli Traversi"}
+}
+</script>
+<script src="../aspetto.js"></script>
+<link rel="stylesheet" href="../lenumix.css">
+<link rel="stylesheet" href="../aspetto.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Skip to content</a>
+<main>
+<div class="sitenav" role="navigation" aria-label="Main">
+<a class="brand" href="index.html"><img src="../favicon.svg" alt="" width="28" height="28">Lenumix</a>
+<div class="links">
+<a href="index.html" class="home" aria-current="page">Home</a>
+<a href="guide.html">Guide</a>
+<a href="security.html">Security</a>
+<a href="project.html">Project</a>
+<a href="donate.html">Donate</a>
+<a href="contact.html">Contact</a>
+</div>
+<div class="strumenti"><a class="lang" href="../" hreflang="it" lang="it" title="Versione italiana" aria-label="IT, versione italiana">IT</a></div>
+</div>
+<span id="contenuto" tabindex="-1"></span>
+<div class="hero">
+<h1>Protect the messages and files you send with a password</h1>
+<p class="sub">Everything happens on your device, nothing is sent over the network. Free, no ads, free software.</p>
+</div>
+<div class="recv" id="recv" role="region" aria-labelledby="recvt">
+<h2 id="recvt">🔒 You have received an encrypted message</h2>
+<p>To read it, enter the password the sender gave you (usually in person or on another app) and press <strong>Decrypt</strong>.</p>
+</div>
+<nav role="tablist" aria-label="What do you want to do">
+<button role="tab" id="t-enc" aria-selected="true" aria-controls="p-enc" tabindex="0">Encrypt</button>
+<button role="tab" id="t-dec" aria-selected="false" aria-controls="p-dec" tabindex="-1">Decrypt</button>
+</nav>
+
+<section id="p-enc" role="tabpanel" aria-labelledby="t-enc">
+<div><label for="etext">Text to encrypt</label><textarea id="etext" placeholder="Write or paste the text…"></textarea></div>
+<div class="already" id="ealready" hidden><span>This looks like a message that is <strong>already encrypted</strong>. Do you want to read it?</span><button class="pri" id="etodec" type="button">Go to Decrypt</button></div>
+<div><div class="row"><button id="epick" type="button">Or choose a file</button><input id="efile" type="file" hidden><span class="hint">up to 150 MB</span></div>
+<p class="hint" id="efilehint">PDF, Word, photos and any other document too: you get an encrypted <strong>.crp</strong> file, the original stays as it is.</p></div>
+<div class="chip" id="echip" hidden><span id="ename"></span><button id="eclear" type="button">Remove</button></div>
+<div><label for="epw">Password</label>
+<div class="row"><input id="epw" type="password" autocomplete="new-password"><button id="eshow" type="button">Show</button></div>
+<p class="hint" id="estr">At least 12 characters, a long phrase is better. Without the password the content cannot be recovered.</p></div>
+<button class="pri" id="ego" type="button">Encrypt</button>
+<div id="eout" hidden>
+<div id="etxtout"><label for="eres">Message to send</label><textarea id="eres" readonly></textarea></div>
+<p class="hint" id="ehint"></p>
+<div class="row mt8"><button id="ecopy" type="button">Copy</button><button id="eshare" type="button">Share</button><button id="esave" type="button">Save .crp</button></div>
+<div class="pwbox" id="epwbox"><strong>🔑 Now send the password separately</strong>In person, with a phone call or on another app. Never in the same message or the same chat.</div>
+</div>
+</section>
+
+<section id="p-dec" role="tabpanel" aria-labelledby="t-dec" hidden>
+<div id="dtextwrap"><label for="dtext">Encrypted text</label><textarea id="dtext" placeholder="Paste the encrypted message you received here, even the whole thing…"></textarea></div>
+<div class="row" id="dpickrow"><button id="dpick" type="button">Or choose a .crp or .txt file</button><input id="dfile" type="file" hidden><span class="hint">up to 150 MB</span></div>
+<div class="chip" id="dchip" hidden><span id="dname"></span><button id="dclear" type="button">Remove</button></div>
+<div><label for="dpw">Password</label>
+<div class="row"><input id="dpw" type="password" autocomplete="current-password"><button id="dshow" type="button">Show</button></div></div>
+<button class="pri" id="dgo" type="button">Decrypt</button>
+<div id="dout" hidden>
+<div id="dtxtout"><label for="dres">Decrypted text</label><textarea id="dres" readonly></textarea><div class="row mt8"><button id="dcopy" type="button">Copy</button></div></div>
+<div id="dfileout" class="row" hidden><span id="dfname"></span><button class="pri" id="dsave" type="button">Save file</button></div>
+</div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlgt">
+<h2 id="dlgt">Sharing not available</h2>
+<p id="dlgp"></p>
+<p class="hint" id="dlgd" hidden></p>
+<div class="row"><button class="pri" id="dok" type="button">Got it</button><button id="dtxt" type="button" hidden>Share as .txt file</button><a href="guide.html#sharing">Read the guide</a></div>
+</dialog>
+
+<p id="msg" role="status" aria-live="polite"></p>
+<section class="passi" aria-labelledby="passit">
+<h2 id="passit">How it works, in 3 steps</h2>
+<ol>
+<li><span class="ico" aria-hidden="true">✍️</span><strong>Alice encrypts</strong>Writes the message, picks a password and presses Encrypt.</li>
+<li><span class="ico" aria-hidden="true">💬 📞</span><strong>Two channels</strong>Sends Bob the encrypted message in a chat, and the password separately, for example with a phone call.</li>
+<li><span class="ico" aria-hidden="true">🔓</span><strong>Bob reads</strong>Opens the link, enters the password and reads the message.</li>
+</ol>
+</section>
+<section class="uso" id="uso">
+<h2>What it’s for</h2>
+<ul>
+<li><strong>Sending sensitive data</strong> in a chat or by email, such as a password or a bank account number.</li>
+<li><strong>Storing documents</strong> such as contracts, scans and PDFs, on the cloud, a USB stick or a shared drive.</li>
+<li><strong>Keeping personal notes and backups</strong> wherever you like.</li>
+<li><strong>Understanding how encryption works</strong> by trying it.</li>
+</ul>
+<p>It uses public standards (AES-256-GCM), but it is meant for personal use and it is not certified software. <a href="security.html#limits">When to use it and when not to</a> &middot; <a href="guide.html">How to use it</a></p>
+</section>
+<footer>
+<p>Texts, files and passwords stay on your device.</p>
+<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="project.html#news">v4.15 &middot; What’s new</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact and credits</a></p>
+<details>
+<summary>Privacy and license</summary>
+<p><strong>Privacy.</strong> The site uses no cookies, no tracking and no external services. <a href="security.html#privacy">Full privacy notice</a></p>
+<p><strong>License.</strong> Free software under the GNU AGPL-3.0 license, provided without warranty. <a href="project.html#license">What it allows</a> &middot; <a href="../LICENSE">Full text</a></p>
+</details>
+</footer>
+</main>
+<script src="../lenumix.js"></script>
+<script src="../pwa.js" defer></script>
+</body>
+</html>

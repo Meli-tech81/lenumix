@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!-- Lenumix - © 2026 Mameli Traversi · SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#6d28d9">
+<meta name="apple-mobile-web-app-title" content="Lenumix">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="aspetto.css">
+<script src="aspetto.js"></script>
+<title>Il progetto · Lenumix</title>
+<meta name="description" content="Come è nato Lenumix, strumento per cifrare testi e file nel browser, le novità delle ultime versioni e cosa verrà.">
+<link rel="canonical" href="https://www.lenumix.com/progetto.html">
+<link rel="alternate" hreflang="it" href="https://www.lenumix.com/progetto.html">
+<link rel="alternate" hreflang="en" href="https://www.lenumix.com/en/project.html">
+<link rel="alternate" hreflang="x-default" href="https://www.lenumix.com/progetto.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Lenumix">
+<meta property="og:title" content="Il progetto · Lenumix">
+<meta property="og:description" content="Come è nato Lenumix, strumento per cifrare testi e file nel browser, le novità delle ultime versioni e cosa verrà.">
+<meta property="og:url" content="https://www.lenumix.com/progetto.html">
+<meta property="og:image" content="https://www.lenumix.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lenumix - cifra testi e file nel browser">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28">Lenumix</a>
+<nav aria-label="Principale">
+<a href="index.html" class="home">Home</a>
+<a href="guida.html">Guida</a>
+<a href="sicurezza.html">Sicurezza</a>
+<a href="progetto.html" aria-current="page">Progetto</a>
+<a href="donazioni.html">Donazioni</a>
+<a href="contatti.html">Contatti</a>
+</nav>
+<div class="strumenti"><a class="lang" href="en/project.html" hreflang="en" lang="en" title="English version" aria-label="EN, English version">EN</a></div>
+</header>
+<main id="contenuto" tabindex="-1">
+<h1>Il progetto</h1>
+<p class="lead">Da dove viene Lenumix, con che licenza si usa, cosa è cambiato nelle ultime versioni e cosa potrebbe arrivare.</p>
+
+<h2>Come è nato</h2>
+<p>Lenumix è nato da una curiosità dell’autore: capire come funzionano i cifrari. All’inizio erano giochi con l’alfabeto, lettere spostate, chiavi sempre più lunghe e caratteri finti per confondere chi conta le frequenze. Poi è diventato una pagina web con le schede Cifra e Decifra, che si chiamava Criptotesto.</p>
+
+<h2>I primi problemi</h2>
+<p>Il cifrario fatto in casa aveva dei limiti. Gli spazi, sostituiti da coppie di lettere, a volte non si ricostruivano bene. I file Word e PDF, letti come testo, si rovinavano. Per i file la soluzione è stata impacchettarli interi, con nome e tipo, e ricostruirli identici quando si decifra.</p>
+
+<h2>Il cambio di motore</h2>
+<p>Il vecchio cifrario andava bene per studiare, non per proteggere dati veri. Con la versione 4 è stato sostituito da standard pubblici: AES-256-GCM per cifrare e PBKDF2 per ricavare la chiave dalla password, usando le funzioni del browser. Se la password è sbagliata o il contenuto è stato modificato, Lenumix lo rileva e non mostra niente. L’interfaccia e il modo di usarlo sono rimasti gli stessi. I dettagli sono in <a href="sicurezza.html#tecnica">Sicurezza e privacy</a>.</p>
+
+<h2 id="logo">Il logo</h2>
+<div class="logo-grande"><img class="logo-chiaro" src="logo-lnm-chiaro.svg" alt="Logo Lenumix: un lucchetto con dentro le lettere L, N e M" width="120" height="120"><img class="logo-scuro" src="logo-lnm-scuro.svg" alt="Logo Lenumix: un lucchetto con dentro le lettere L, N e M" width="120" height="120">
+<p>Nel lucchetto ci sono le lettere di <strong>Le-Nu-Mix</strong>, disegnate con le stesse linee: L, N e M si sovrappongono e il punto in cui si incrociano fa da buco della chiave. Nelle icone piccole resta solo la N.</p></div>
+
+<h2 id="licenza">Licenza</h2>
+<p>Dalla versione 4.10 Lenumix è software libero, con licenza <strong>GNU Affero General Public License, versione 3</strong> (AGPL-3.0-only). Chiunque può leggere il codice, controllarlo, modificarlo e ridistribuirlo, anche per guadagnarci, ma le versioni modificate devono restare con la stessa licenza e con il codice pubblico, anche se usate come servizio online. Così chiunque può verificare cosa fa davvero. Il testo completo è nel file <a href="LICENSE">LICENSE</a>.</p>
+
+<h2 id="novita">Novità</h2>
+<p class="note">Dalla versione più recente.</p>
+<ul class="cards">
+<li><strong>Versione 4.15</strong>Nuovo logo e colori, regola che impedisce alla pagina di inviare dati (<a href="sicurezza.html#privacy">dettagli</a>), testi più brevi, <a href="guida.html#domande">domande frequenti</a> e <a href="en/" hreflang="en" lang="en">versione in inglese</a>.</li>
+<li><strong>Versione 4.14</strong>Pulsante <strong>Aa</strong> per tema e dimensione del testo, e pagina <a href="accessibilita.html">Accessibilità</a>.</li>
+<li><strong>Versione 4.13</strong>Più chiaro che si possono cifrare anche file, e cosa fare dopo la cifratura.</li>
+<li><strong>Versione 4.12</strong>Home più semplice, riquadro per chi riceve un link, promemoria per la password, schema in 3 passi.</li>
+<li><strong>Versione 4.11</strong>Testi riordinati e sito più facile da trovare sui motori di ricerca.</li>
+<li><strong>Versione 4.10</strong>Lenumix diventa software libero (GNU AGPL-3.0).</li>
+<li><strong>Versione 4.9</strong>I messaggi cifrati si aprono con un link; su computer l’app apre i file <code>.crp</code> con un doppio clic.</li>
+<li><strong>Versione 4.8</strong>I pulsanti di condivisione indicano solo il canale di provenienza, senza tracciare nessuno.</li>
+<li><strong>Versione 4.7</strong>Pagina <a href="sicurezza.html">Sicurezza e privacy</a> e password di almeno 12 caratteri.</li>
+<li><strong>Versione 4.6</strong>Condivisione come file <code>.txt</code> quando il telefono rifiuta il <code>.crp</code>.</li>
+<li><strong>Versione 4.5</strong>Nuova <a href="guida.html">Guida</a> e avviso quando Condividi non è disponibile.</li>
+</ul>
+
+<h2>Cosa potrebbe arrivare</h2>
+<p class="note">Idee, senza ordine e senza date.</p>
+<ul class="cards">
+<li><strong>Errori più chiari.</strong> Un messaggio diverso per password sbagliata, file rovinato o testo incompleto, con cosa fare.</li>
+<li><strong>Pagina più reattiva.</strong> Cifratura in background, con barra di avanzamento e pulsante per annullare.</li>
+<li><strong>File più grandi.</strong> Oltre i 150 MB di oggi, usando meno memoria, anche su telefoni e computer vecchi.</li>
+<li><strong>Condividere i .crp su Android.</strong> Oggi Chrome su Android non li accetta e bisogna passare dal <code>.txt</code>.</li>
+<li><strong>Chiave più robusta.</strong> Passare da PBKDF2 ad Argon2id, più resistente a chi prova le password in massa. I file vecchi si apriranno ancora.</li>
+<li><strong>Programma per computer.</strong> Un’app che legga e scriva gli stessi file <code>.crp</code> anche fuori dal browser.</li>
+<li><strong>Cifrare dalla galleria.</strong> Mandare una foto o un documento a Lenumix direttamente dal menu Condividi del telefono, se i browser lo permetteranno.</li>
+<li><strong>Limiti in base al dispositivo.</strong> Un avviso prima di iniziare, se il file è troppo grande per quel telefono o computer.</li>
+</ul>
+<p><a class="cta" href="index.html">Prova lo strumento</a></p>
+</main>
+<footer>
+<p>Testi, file e password restano sul tuo dispositivo.</p>
+<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="progetto.html#novita">v4.15 &middot; Novità</a> &middot; <a href="progetto.html#licenza">Software libero AGPL-3.0</a> &middot; <a href="accessibilita.html">Accessibilità</a> &middot; <a href="contatti.html">Contatti e credits</a></p>
+</footer>
+</div>
+<script src="pwa.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<!-- Lenumix v4.15 - © 2026 Mameli Traversi · SPDX-License-Identifier: AGPL-3.0-only -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; manifest-src 'self'; worker-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#6d28d9">
+<meta name="apple-mobile-web-app-title" content="Lenumix">
+<title>Lenumix – Cifrare testi e file nel browser, gratis e senza tracciamento</title>
+<meta name="description" content="Cifrare o criptare testi e file con una password, direttamente nel browser, con standard pubblici (AES-256-GCM). Gratuito, senza pubblicità e senza tracciamento.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Lenumix">
+<meta property="og:title" content="Lenumix - cifra testi e file nel browser">
+<meta property="og:description" content="Cifrare o criptare testi e file con una password, direttamente nel browser, con standard pubblici (AES-256-GCM). Gratuito, senza pubblicità e senza tracciamento.">
+<link rel="canonical" href="https://www.lenumix.com/">
+<link rel="alternate" hreflang="it" href="https://www.lenumix.com/">
+<link rel="alternate" hreflang="en" href="https://www.lenumix.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://www.lenumix.com/">
+<meta property="og:url" content="https://www.lenumix.com/">
+<meta property="og:image" content="https://www.lenumix.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lenumix - cifra testi e file nel browser">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lenumix",
+  "url": "https://www.lenumix.com/",
+  "description": "Cifrare o criptare testi e file con una password, direttamente nel browser, con standard pubblici (AES-256-GCM). Gratuito, senza pubblicità e senza tracciamento.",
+  "applicationCategory": "SecurityApplication",
+  "operatingSystem": "Qualsiasi sistema con un browser moderno",
+  "browserRequirements": "Richiede un browser aggiornato con Web Crypto, in HTTPS",
+  "inLanguage": "it",
+  "isAccessibleForFree": true,
+  "softwareVersion": "4.15",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+  "license": "https://www.lenumix.com/LICENSE",
+  "author": {"@type": "Person", "name": "Mameli Traversi"}
+}
+</script>
+<script src="aspetto.js"></script>
+<link rel="stylesheet" href="lenumix.css">
+<link rel="stylesheet" href="aspetto.css">
+</head>
+<body>
+<a class="salta" href="#contenuto">Salta al contenuto</a>
+<main>
+<div class="sitenav" role="navigation" aria-label="Principale">
+<a class="brand" href="index.html"><img src="favicon.svg" alt="" width="28" height="28">Lenumix</a>
+<div class="links">
+<a href="index.html" aria-current="page" class="home">Home</a>
+<a href="guida.html">Guida</a>
+<a href="sicurezza.html">Sicurezza</a>
+<a href="progetto.html">Progetto</a>
+<a href="donazioni.html">Donazioni</a>
+<a href="contatti.html">Contatti</a>
+</div>
+<div class="strumenti"><a class="lang" href="en/" hreflang="en" lang="en" title="English version" aria-label="EN, English version">EN</a></div>
+</div>
+<span id="contenuto" tabindex="-1"></span>
+<div class="hero">
+<h1>Proteggi con una password i messaggi e i file che mandi</h1>
+<p class="sub">Tutto avviene sul tuo dispositivo, niente viene inviato in rete. Gratuito, senza pubblicità, software libero.</p>
+</div>
+<div class="recv" id="recv" role="region" aria-labelledby="recvt">
+<h2 id="recvt">🔒 Hai ricevuto un messaggio cifrato</h2>
+<p>Per leggerlo inserisci la password che ti ha dato chi te l’ha mandato (di solito a voce o su un’altra app) e premi <strong>Decifra</strong>.</p>
+</div>
+<nav role="tablist" aria-label="Cosa vuoi fare">
+<button role="tab" id="t-enc" aria-selected="true" aria-controls="p-enc" tabindex="0">Cifra</button>
+<button role="tab" id="t-dec" aria-selected="false" aria-controls="p-dec" tabindex="-1">Decifra</button>
+</nav>
+
+<section id="p-enc" role="tabpanel" aria-labelledby="t-enc">
+<div><label for="etext">Testo da cifrare</label><textarea id="etext" placeholder="Scrivi o incolla il testo…"></textarea></div>
+<div class="already" id="ealready" hidden><span>Questo sembra un messaggio <strong>già cifrato</strong>. Vuoi leggerlo?</span><button class="pri" id="etodec" type="button">Passa a Decifra</button></div>
+<div><div class="row"><button id="epick" type="button">Oppure scegli un file</button><input id="efile" type="file" hidden><span class="hint">fino a 150 MB</span></div>
+<p class="hint" id="efilehint">Anche PDF, Word, foto e qualsiasi altro documento: ottieni un file cifrato <strong>.crp</strong>, l’originale resta com’è.</p></div>
+<div class="chip" id="echip" hidden><span id="ename"></span><button id="eclear" type="button">Rimuovi</button></div>
+<div><label for="epw">Password</label>
+<div class="row"><input id="epw" type="password" autocomplete="new-password"><button id="eshow" type="button">Mostra</button></div>
+<p class="hint" id="estr">Almeno 12 caratteri, meglio una frase lunga. Senza password il contenuto non si recupera.</p></div>
+<button class="pri" id="ego" type="button">Cifra</button>
+<div id="eout" hidden>
+<div id="etxtout"><label for="eres">Messaggio da inviare</label><textarea id="eres" readonly></textarea></div>
+<p class="hint" id="ehint"></p>
+<div class="row mt8"><button id="ecopy" type="button">Copia</button><button id="eshare" type="button">Condividi</button><button id="esave" type="button">Salva .crp</button></div>
+<div class="pwbox" id="epwbox"><strong>🔑 Ora manda la password a parte</strong>A voce, con una telefonata o su un’altra app. Mai nello stesso messaggio o nella stessa chat.</div>
+</div>
+</section>
+
+<section id="p-dec" role="tabpanel" aria-labelledby="t-dec" hidden>
+<div id="dtextwrap"><label for="dtext">Testo cifrato</label><textarea id="dtext" placeholder="Incolla qui il messaggio cifrato ricevuto, anche per intero…"></textarea></div>
+<div class="row" id="dpickrow"><button id="dpick" type="button">Oppure scegli un file .crp o .txt</button><input id="dfile" type="file" hidden><span class="hint">fino a 150 MB</span></div>
+<div class="chip" id="dchip" hidden><span id="dname"></span><button id="dclear" type="button">Rimuovi</button></div>
+<div><label for="dpw">Password</label>
+<div class="row"><input id="dpw" type="password" autocomplete="current-password"><button id="dshow" type="button">Mostra</button></div></div>
+<button class="pri" id="dgo" type="button">Decifra</button>
+<div id="dout" hidden>
+<div id="dtxtout"><label for="dres">Testo decifrato</label><textarea id="dres" readonly></textarea><div class="row mt8"><button id="dcopy" type="button">Copia</button></div></div>
+<div id="dfileout" class="row" hidden><span id="dfname"></span><button class="pri" id="dsave" type="button">Salva file</button></div>
+</div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlgt">
+<h2 id="dlgt">Condivisione non disponibile</h2>
+<p id="dlgp"></p>
+<p class="hint" id="dlgd" hidden></p>
+<div class="row"><button class="pri" id="dok" type="button">Ho capito</button><button id="dtxt" type="button" hidden>Condividi come file .txt</button><a href="guida.html#condividere">Leggi la guida</a></div>
+</dialog>
+
+<p id="msg" role="status" aria-live="polite"></p>
+<section class="passi" aria-labelledby="passit">
+<h2 id="passit">Come funziona, in 3 passi</h2>
+<ol>
+<li><span class="ico" aria-hidden="true">✍️</span><strong>Marco cifra</strong>Scrive il messaggio, sceglie una password e preme Cifra.</li>
+<li><span class="ico" aria-hidden="true">💬 📞</span><strong>Due canali</strong>Manda a Luca il messaggio cifrato in chat, e la password a parte, per esempio con una telefonata.</li>
+<li><span class="ico" aria-hidden="true">🔓</span><strong>Luca legge</strong>Apre il link, inserisce la password e legge il messaggio.</li>
+</ol>
+</section>
+<section class="uso" id="uso">
+<h2>A cosa serve</h2>
+<ul>
+<li><strong>Mandare dati delicati</strong> in chat o per email, come una password o un IBAN.</li>
+<li><strong>Archiviare documenti</strong> come contratti, scansioni e PDF, su cloud, chiavetta o disco condiviso.</li>
+<li><strong>Tenere note e backup personali</strong> dove vuoi.</li>
+<li><strong>Capire come funziona la cifratura</strong> provandola.</li>
+</ul>
+<p>Usa standard pubblici (AES-256-GCM), ma è pensato per uso personale e non è software certificato. <a href="sicurezza.html#limiti">Quando usarlo e quando no</a> &middot; <a href="guida.html">Come si usa</a></p>
+</section>
+<footer>
+<p>Testi, file e password restano sul tuo dispositivo.</p>
+<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="progetto.html#novita">v4.15 &middot; Novità</a> &middot; <a href="accessibilita.html">Accessibilità</a> &middot; <a href="contatti.html">Contatti e credits</a></p>
+<details>
+<summary>Privacy e licenza</summary>
+<p><strong>Privacy.</strong> Il sito non usa cookie, tracciamento o servizi esterni. <a href="sicurezza.html#privacy">Informativa completa</a></p>
+<p><strong>Licenza.</strong> Software libero con licenza GNU AGPL-3.0, fornito senza garanzie. <a href="progetto.html#licenza">Cosa permette</a> &middot; <a href="LICENSE">Testo completo</a></p>
+</details>
+</footer>
+</main>
+<script src="lenumix.js"></script>
+<script src="pwa.js" defer></script>
+</body>
+</html>
