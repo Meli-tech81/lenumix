@@ -57,24 +57,36 @@
 <h3>Encrypting a text</h3>
 <ul class="plain">
 <li>In the <strong>Encrypt</strong> tab, write or paste the text.</li>
-<li>Choose a password of at least 12 characters, a long phrase is better, and press <strong>Encrypt</strong>.</li>
+<li>Choose a password of at least 12 characters, or press <strong>Generate</strong> and Lenumix creates one.</li>
+<li>Press <strong>Encrypt and send</strong>: your phone’s share menu opens straight away. With <strong>Encrypt</strong> you see the result first.</li>
 <li>The <strong>message to send</strong> appears: a line of instructions and a link with the encrypted text. You can copy it, share it or save it as a <code>.crp</code> file. The password is not in it.</li>
 </ul>
 
 <h3>Encrypting a file</h3>
 <ul class="plain">
 <li>Press <strong>Or choose a file</strong>: Word, PDF, photos, any type up to 150 MB.</li>
-<li>Enter the password and press <strong>Encrypt</strong>.</li>
-<li>Press <strong>Save .crp</strong> to save it, or <strong>Share</strong> to send it.</li>
+<li>Enter the password and press <strong>Encrypt and send</strong>, or <strong>Encrypt</strong> and then <strong>Save .crp</strong> or <strong>Share</strong>.</li>
+<li>The encrypted file is called <code>lenumix-</code> plus six random characters, so its name does not tell what is inside. The real name comes back when you decrypt it.</li>
 </ul>
 
 <h3>Decrypting</h3>
 <ul class="plain">
 <li>If you received a <strong>link</strong>, open it: the box <strong>You have received an encrypted message</strong> appears.</li>
 <li>Otherwise go to the <strong>Decrypt</strong> tab and paste the message (the whole thing is fine, instructions included) or choose the file you received, <code>.crp</code> or <code>.txt</code>.</li>
-<li>Enter the password and press <strong>Decrypt</strong>.</li>
+<li>Enter the password and press <strong>Decrypt</strong>. If the sender is there with you, tap <strong>Scan QR</strong> and scan the password on their screen.</li>
 <li>If it does not open, check the password (capitals and spaces matter). If it still fails, the message may have arrived incomplete: ask for it again.</li>
 <li>If you paste an encrypted message into the <strong>Encrypt</strong> tab by mistake, <strong>Go to Decrypt</strong> appears.</li>
+</ul>
+
+<h2 id="password">Choosing the password</h2>
+<p>The easiest way is to press <strong>Generate</strong>: Lenumix creates on your device a phrase of 6 random words, hard to guess and easy to read out.</p>
+<p>If you prefer to choose it yourself:</p>
+<ul class="plain">
+<li><strong>More words, fewer symbols.</strong> Five or six words protect better than a short word full of numbers and symbols.</li>
+<li><strong>Random words, not a phrase that exists.</strong> No quotes, song lyrics, proverbs or sayings: they are the first guesses of anyone trying.</li>
+<li><strong>Nothing about you.</strong> Names, dates, towns, teams and pets are easy to find out.</li>
+<li><strong>Never a password you already use</strong> for other accounts.</li>
+<li><strong>Don’t lose it.</strong> Without the password the content cannot be recovered. If needed, keep it in a password manager.</li>
 </ul>
 
 <h2 id="sharing">Sending a message or a file</h2>
@@ -84,6 +96,9 @@
 <li><strong>A file</strong> goes as a <code>.crp</code> attachment, with two lines explaining how to open it (some apps show only the file).</li>
 <li><strong>The password</strong> goes separately: in person, with a phone call or on another app.</li>
 </ul>
+
+<h3 id="qr">Passing the password in person with a QR code</h3>
+<p>If you are together, after encrypting tap <strong>Show the password as a QR code</strong>. The recipient opens Lenumix, <strong>Decrypt</strong> tab, taps <strong>Scan QR</strong> and the password fills itself in. Don’t photograph the QR code or send it in a chat: it is worth as much as the password.</p>
 
 <h3 id="problems">If Share does not work</h3>
 <p>On old phones or browsers, and on many computers, sharing is not available: the button looks greyed out and, if you tap it, a notice explains what to do. Some apps also refuse <code>.crp</code> files. In these cases:</p>
@@ -102,6 +117,10 @@
 <li><strong>Computer (Chrome, Edge):</strong> the install icon in the address bar, or <strong>Install Lenumix</strong> in the menu.</li>
 </ul>
 <p>On computers with Chrome or Edge, the app opens <code>.crp</code> files with a double click (or with “Open with”), straight in the <strong>Decrypt</strong> tab. The first time, the browser asks for permission. Once installed, Lenumix works like the site: everything stays on the device.</p>
+<p>From the second visit the home page suggests installing it, with a box that closes with <strong>Not now</strong>.</p>
+
+<h3 id="gallery">Encrypting from the gallery or another app (Android)</h3>
+<p>With the app installed on Android, Lenumix appears in the <strong>Share</strong> menu of Gallery, Files and other apps. Pick a photo, a PDF or a text, tap <strong>Share</strong> and then <strong>Lenumix</strong>: it opens ready to encrypt. A <code>.crp</code> file opens in <strong>Decrypt</strong> instead. If the app was already installed, Lenumix may appear in the menu only after a few days, when the phone updates it. On iPhone Apple does not allow this: open Lenumix and use <strong>Or choose a file</strong>.</p>
 
 <h2 id="appearance">Making the page easier to read</h2>
 <p>With the <strong>Aa</strong> button at the top you choose the theme (light, dark, high contrast) and enlarge the text up to 150%. More in <a href="accessibility.html">Accessibility</a>.</p>
@@ -111,20 +130,28 @@
 <li>The first time, try a short text to see whether the other person can open it.</li>
 <li>For very large files use a computer: old phones may freeze.</li>
 <li>The address must start with “https”: without it, the browser does not allow encryption.</li>
-<li>How to choose the password: <a href="security.html#password">The password</a>. How the protection works and its limits: <a href="security.html">Security and privacy</a>.</li>
+<li>How to choose the password: <a href="#password">Choosing the password</a>. How the protection works and its limits: <a href="security.html">Security and privacy</a>.</li>
 </ul>
 
 <h2 id="faq">Frequently asked questions</h2>
+<h3>Why should I encrypt my messages?</h3>
+<p>You don’t need to encrypt everything. It is for when you send something you would not want passed around: a password, a bank account number, an ID document, a client’s data. Chats and emails stay saved for years on phones, computers and backups, and can end up in the wrong hands. With Lenumix, whoever finds them sees only unreadable text.</p>
+<h3>The recipient is not good with technology. Can they manage?</h3>
+<p>Yes. They don’t have to install anything or create an account: they open the link, type the password and read. If they received a file, they go to lenumix.com and choose it in the <strong>Decrypt</strong> tab. Try with a test message: it takes ten seconds.</p>
+<h3>There are already programs that do this. Why Lenumix?</h3>
+<p>Many ask you to install something, create an account or pay, or keep your data on their server. Lenumix works in the browser, on phones too, with no account and without sending anything over the network. And it is free software: the code is public and anyone can check it.</p>
 <h3>I lost the password. Can I recover the content?</h3>
 <p>No. The password is not stored anywhere. If you are afraid of forgetting it, keep it in a password manager.</p>
-<h3>Does the recipient need to install anything?</h3>
-<p>No, a browser is enough. They open the link, or go to lenumix.com and choose the file in the <strong>Decrypt</strong> tab.</p>
 <h3>Can Lenumix read my messages?</h3>
 <p>No. Nothing reaches the server, not even when a link is opened: <a href="security.html#links">here is why</a>.</p>
 <h3>Does it work without a connection?</h3>
 <p>Yes, if you <a href="#app">install it as an app</a> and have opened it at least once.</p>
 <h3>Can I use it for work?</h3>
 <p>For personal things, yes. Business, health or legal data need certified tools: <a href="security.html#limits">see the limits</a>.</p>
+<h3>Why can’t I send the password QR code?</h3>
+<p>Because the QR code is the password, written in another way: anyone who scans it can read it. Sending it in a chat is like sending the password, and the image also stays in the gallery and in backups. The QR code is only for in person. At a distance, use a phone call or another app.</p>
+<h3>Why does the encrypted file have a strange name?</h3>
+<p>Since version 4.16 the <code>.crp</code> is called <code>lenumix-</code> plus six random characters, so whoever sees it cannot tell what it contains. The original name is inside, encrypted, and comes back when you open it.</p>
 <h3>How much does it cost?</h3>
 <p>Nothing, and there are no ads. If you like, you can make a <a href="donate.html">donation</a>.</p>
 
@@ -132,7 +159,7 @@
 </main>
 <footer>
 <p>Texts, files and passwords stay on your device.</p>
-<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="project.html#news">v4.15 &middot; What’s new</a> &middot; <a href="project.html#license">Free software AGPL-3.0</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact and credits</a></p>
+<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="project.html#news">v4.16 &middot; What’s new</a> &middot; <a href="project.html#license">Free software AGPL-3.0</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact and credits</a></p>
 </footer>
 </div>
 <script src="../pwa.js" defer></script>

@@ -1,4 +1,4 @@
-/* Lenumix 4.15 - cifratura e interfaccia della pagina principale - (c) 2026 Mameli Traversi - SPDX-License-Identifier: AGPL-3.0-only */
+/* Lenumix 4.16 - cifratura e interfaccia della pagina principale - (c) 2026 Mameli Traversi - SPDX-License-Identifier: AGPL-3.0-only */
 // pagine inglesi: <html lang="en">; tr(it, en) sceglie il testo
 const EN = document.documentElement.lang == 'en',
   tr = (it, en) => (EN ? en : it);
@@ -18,6 +18,27 @@ const b64 = u => {
   return btoa(s);
 };
 const unb64 = s => Uint8Array.from(atob(s.replace(/\s+/g, '')), c => c.charCodeAt(0));
+// librerie in lib/, caricate solo quando servono (QR, elenco di parole)
+const loadJs = (() => {
+  const base = document.currentScript.src,
+    loaded = {};
+  return f =>
+    loaded[f] ||
+    (loaded[f] = new Promise((ok, ko) => {
+      const el = document.createElement('script');
+      el.src = new URL('lib/' + f, base);
+      el.onload = ok;
+      el.onerror = () => {
+        delete loaded[f];
+        ko(new Error(tr('file mancante ', 'missing file ') + f));
+      };
+      document.head.appendChild(el);
+    }));
+})();
+const hex = n =>
+  Array.from(crypto.getRandomValues(new Uint8Array(n)), b => b.toString(16).padStart(2, '0')).join('');
+// nome del .crp che non dice niente del contenuto: il nome vero resta dentro, cifrato
+const anonName = () => 'lenumix-' + hex(3);
 const isCrp = u => u.length > 4 && u[0] == 67 && u[1] == 82 && u[2] == 80 && u[3] == 52;
 
 // link: il cifrato va dopo il #, che il browser non manda al server
@@ -230,13 +251,7 @@ const FILEMSG = t =>
 $('dtxt').onclick = async () => {
   $('dlg').close();
   try {
-    const f = new File(
-      [packMsg(S.out, true, TXTLINKMAX) + '\n'],
-      S.name + tr('-cifrato.txt', '-encrypted.txt'),
-      {
-        type: 'text/plain'
-      }
-    );
+    const f = new File([packMsg(S.out, true, TXTLINKMAX) + '\n'], S.name + '.txt', { type: 'text/plain' });
     if (!(navigator.canShare && navigator.canShare({ files: [f] }))) throw 0;
     await shareFile(f);
   } catch (e) {
@@ -342,9 +357,7 @@ $('epw').oninput = () => {
 
 // cifra
 $('epick').onclick = () => $('efile').click();
-$('efile').onchange = e => {
-  const f = e.target.files[0];
-  if (!f) return;
+function setEncFile(f) {
   if (f.size > MAXB) {
     msg(
       tr(
@@ -353,12 +366,17 @@ $('efile').onchange = e => {
       ),
       true
     );
-    return;
+    return false;
   }
   S.file = f;
   $('ename').textContent = `${f.name} (${(f.size / 1024).toFixed(1)} KB)`;
   $('echip').hidden = false;
   $('etext').disabled = true;
+  return true;
+}
+$('efile').onchange = e => {
+  const f = e.target.files[0];
+  if (f) setEncFile(f);
 };
 $('eclear').onclick = () => {
   S.file = null;
@@ -366,11 +384,12 @@ $('eclear').onclick = () => {
   $('echip').hidden = true;
   $('etext').disabled = false;
 };
-$('ego').onclick = async () => {
+// cifra; true se è andata. btn/label: il pulsante premuto
+async function encrypt(btn, label) {
   const pw = $('epw').value;
   if (!pw) {
     msg(tr('Inserisci una password.', 'Enter a password.'), true);
-    return;
+    return false;
   }
   if (pw.length < 12) {
     msg(
@@ -380,7 +399,7 @@ $('ego').onclick = async () => {
       ),
       true
     );
-    return;
+    return false;
   }
   if (!S.file && !S.warned && looksEnc($('etext').value)) {
     S.warned = true;
@@ -392,7 +411,7 @@ $('ego').onclick = async () => {
       ),
       true
     );
-    return;
+    return false;
   }
   let data, meta;
   try {
@@ -403,15 +422,15 @@ $('ego').onclick = async () => {
       const t = $('etext').value;
       if (!t) {
         msg(tr('Scrivi un testo o scegli un file.', 'Write some text or choose a file.'), true);
-        return;
+        return false;
       }
       data = te.encode(t);
       meta = { t: 't' };
     }
-    busy($('ego'), true, tr('Cifra', 'Encrypt'));
+    busy(btn, true, label);
     await new Promise(r => setTimeout(r, 30));
     S.out = await encryptCrp(data, meta, pw);
-    S.name = S.file ? S.file.name.replace(/\.[^.]*$/, '') || 'file' : tr('messaggio', 'message');
+    S.name = anonName();
     S.isFile = !!S.file;
     setShareState();
     $('eout').hidden = false;
@@ -436,11 +455,18 @@ $('ego').onclick = async () => {
         ? tr('File cifrato. Salvalo come .crp.', 'File encrypted. Save it as .crp.')
         : tr('Testo cifrato. Copialo o condividilo.', 'Text encrypted. Copy or share it.')
     );
+    return true;
   } catch (e) {
     msg(tr('Errore durante la cifratura: ', 'Error while encrypting: ') + e.message, true);
+    return false;
   } finally {
-    busy($('ego'), false, tr('Cifra', 'Encrypt'));
+    busy(btn, false, label);
   }
+}
+$('ego').onclick = () => encrypt($('ego'), tr('Cifra', 'Encrypt'));
+// Cifra e invia: cifra e apre subito il menu di condivisione
+$('esend').onclick = async () => {
+  if (await encrypt($('esend'), tr('Cifra e invia', 'Encrypt and send'))) send(true);
 };
 $('ecopy').onclick = () =>
   S.isFile
@@ -455,7 +481,9 @@ $('esave').onclick = () => {
     msg(tr('Salvato ', 'Saved ') + S.name + '.crp');
   }
 };
-$('eshare').onclick = async () => {
+// auto: chiamato da Cifra e invia. Se il browser vuole un altro tocco (la cifratura ha
+// richiesto troppo tempo), il messaggio è pronto e basta premere Condividi
+async function send(auto) {
   if (!S.out) return;
   if (!canShare(S.isFile)) {
     info(
@@ -473,8 +501,22 @@ $('eshare').onclick = async () => {
   try {
     if (S.isFile) await shareFile(new File([S.out], S.name + '.crp', { type: 'application/octet-stream' }));
     else await navigator.share({ text: $('eres').value });
+    if (auto)
+      msg(
+        tr(
+          'Inviato. Ora manda la password a parte, non nella stessa chat.',
+          'Sent. Now send the password separately, not in the same chat.'
+        )
+      );
   } catch (e) {
     if (e && e.name == 'AbortError') return;
+    if (auto && e && e.name == 'NotAllowedError' && !S.isFile) {
+      msg(
+        tr('Messaggio pronto: premi «Condividi» per inviarlo.', 'Message ready: press “Share” to send it.')
+      );
+      $('eshare').focus();
+      return;
+    }
     info(
       S.isFile
         ? FILEMSG(canTxt())
@@ -486,7 +528,157 @@ $('eshare').onclick = async () => {
       S.isFile && canTxt()
     );
   }
+}
+$('eshare').onclick = () => send(false);
+// con la condivisione il pulsante principale è Cifra e invia, Cifra resta accanto
+if (navigator.share) {
+  $('esend').hidden = false;
+  $('ego').classList.remove('pri');
+}
+
+// password generata: 6 parole a caso da un elenco di 2048 (66 bit), sul dispositivo
+async function genPw() {
+  await loadJs(tr('parole-it.js', 'parole-en.js'));
+  const w = self.LENUMIX_PAROLE;
+  if (!w || w.length != 2048) throw new Error(tr('elenco di parole non valido', 'invalid word list'));
+  return Array.from(crypto.getRandomValues(new Uint16Array(6)), x => w[x & 2047]).join(' ');
+}
+$('egen').onclick = async () => {
+  try {
+    $('epw').value = await genPw();
+  } catch (e) {
+    msg(tr('Impossibile generare la password: ', 'Could not generate the password: ') + e.message, true);
+    return;
+  }
+  $('epw').type = 'text';
+  $('eshow').textContent = tr('Nascondi', 'Hide');
+  $('estr').textContent = tr(
+    'Password generata qui, sul tuo dispositivo: 6 parole a caso. Annotala o tienila sotto mano, perché va mandata a parte a chi riceve.',
+    'Password generated here, on your device: 6 random words. Write it down or keep it at hand, because it has to be sent separately to the recipient.'
+  );
+  msg('');
 };
+
+// password come QR, da far inquadrare di persona
+async function showQr(text) {
+  await loadJs('qrcode.js');
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+  const q = qrcode(0, 'M');
+  q.addData(text, 'Byte');
+  q.make();
+  const n = q.getModuleCount(),
+    m = 4,
+    sc = Math.max(4, Math.floor(264 / (n + 2 * m))),
+    cv = $('qrcv'),
+    cx = cv.getContext('2d');
+  cv.width = cv.height = (n + 2 * m) * sc;
+  cx.fillStyle = '#fff';
+  cx.fillRect(0, 0, cv.width, cv.height);
+  cx.fillStyle = '#000';
+  for (let r = 0; r < n; r++)
+    for (let c = 0; c < n; c++) if (q.isDark(r, c)) cx.fillRect((c + m) * sc, (r + m) * sc, sc, sc);
+  $('qrdlg').showModal();
+}
+$('eqr').onclick = async () => {
+  const pw = $('epw').value;
+  if (!pw) {
+    msg(tr('Prima scegli una password.', 'Choose a password first.'), true);
+    return;
+  }
+  try {
+    await showQr(pw);
+  } catch (e) {
+    msg(tr('Impossibile mostrare il QR: ', 'Could not show the QR code: ') + e.message, true);
+  }
+};
+$('qrok').onclick = () => $('qrdlg').close();
+// chiudendo, il QR si cancella
+$('qrdlg').addEventListener('close', () => {
+  const cv = $('qrcv');
+  cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+});
+
+// inquadra il QR della password con la fotocamera
+let stopScan = null;
+async function scanQr() {
+  let stream,
+    det = null;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment' },
+      audio: false
+    });
+  } catch (e) {
+    msg(
+      tr(
+        'Fotocamera non disponibile o permesso negato. Puoi sempre scrivere la password a mano.',
+        'Camera not available or permission denied. You can always type the password by hand.'
+      ),
+      true
+    );
+    return;
+  }
+  try {
+    if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code'))
+      det = new BarcodeDetector({ formats: ['qr_code'] });
+  } catch (e) {}
+  const v = $('scanv'),
+    d = $('scandlg');
+  let on = true;
+  stopScan = () => {
+    on = false;
+    stream.getTracks().forEach(t => t.stop());
+    v.srcObject = null;
+    if (d.open) d.close();
+  };
+  try {
+    if (!det) await loadJs('jsQR.js');
+  } catch (e) {
+    stopScan();
+    msg(tr('Lettore QR non disponibile: ', 'QR reader not available: ') + e.message, true);
+    return;
+  }
+  v.srcObject = stream;
+  d.showModal();
+  v.play().catch(() => {});
+  const cv = document.createElement('canvas'),
+    cx = cv.getContext('2d', { willReadFrequently: true });
+  const found = t => {
+    stopScan();
+    $('dpw').value = t;
+    msg(
+      tr('Password letta dal QR. Ora premi Decifra.', 'Password read from the QR code. Now press Decrypt.')
+    );
+    $('dgo').focus();
+  };
+  const tick = async () => {
+    if (!on) return;
+    if (v.readyState >= 2 && v.videoWidth) {
+      try {
+        if (det) {
+          const r = await det.detect(v);
+          if (r.length && r[0].rawValue) return found(r[0].rawValue);
+        } else {
+          const w = Math.min(640, v.videoWidth),
+            h = Math.round((v.videoHeight * w) / v.videoWidth);
+          cv.width = w;
+          cv.height = h;
+          cx.drawImage(v, 0, 0, w, h);
+          const r = jsQR(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'attemptBoth' });
+          if (r && r.data) return found(r.data);
+        }
+      } catch (e) {}
+    }
+    setTimeout(tick, 150);
+  };
+  tick();
+}
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  $('dscan').hidden = false;
+  $('dscan').onclick = scanQr;
+}
+$('scanno').onclick = () => stopScan && stopScan();
+$('scandlg').addEventListener('close', () => stopScan && stopScan());
 
 // decifra
 $('dpick').onclick = () => $('dfile').click();
@@ -629,6 +821,97 @@ if ('launchQueue' in window)
       msg(tr('Impossibile aprire il file: ', 'Could not open the file: ') + e.message, true);
     }
   });
+
+// arrivato dal menu Condividi di Android (share_target): sw.js ha messo file o testo in una cache
+async function fromShare() {
+  if (!/[?&]condiviso\b/.test(location.search)) return;
+  history.replaceState(null, '', location.pathname + location.hash);
+  const files = [];
+  let testo = '';
+  try {
+    const c = await caches.open('lenumix-condivisi');
+    const keys = (await c.keys()).sort((a, b) => (a.url < b.url ? -1 : 1));
+    for (const k of keys) {
+      const r = await c.match(k);
+      if (/\/condiviso\/testo$/.test(k.url)) testo = await r.text();
+      else {
+        const b = await r.blob();
+        files.push(
+          new File([b], decodeURIComponent(r.headers.get('X-Nome') || '') || 'file', {
+            type: r.headers.get('Content-Type') || ''
+          })
+        );
+      }
+      await c.delete(k);
+    }
+  } catch (e) {}
+  if (files.length) {
+    const f = files[0];
+    let enc = /\.crp$/i.test(f.name) || isCrp(new Uint8Array(await f.slice(0, 5).arrayBuffer()));
+    if (!enc && f.size < 1024 * 1024 && /^text\/|\.txt$/i.test(f.type + '|' + f.name))
+      enc = looksEnc(await f.text());
+    const altri =
+      files.length > 1
+        ? tr(
+            ` Ne sono arrivati ${files.length}: Lenumix ne apre uno alla volta.`,
+            ` ${files.length} arrived: Lenumix opens one at a time.`
+          )
+        : '';
+    if (enc) {
+      $('t-dec').click();
+      if (openDec(f)) {
+        msg(
+          tr(
+            `File ${f.name} arrivato. Inserisci la password e premi Decifra.`,
+            `File ${f.name} received. Enter the password and press Decrypt.`
+          ) + altri
+        );
+        $('dpw').focus();
+      }
+    } else {
+      $('t-enc').click();
+      if (setEncFile(f)) {
+        msg(
+          tr(
+            `File ${f.name} pronto da cifrare. Scegli la password e premi ${navigator.share ? 'Cifra e invia' : 'Cifra'}.`,
+            `File ${f.name} ready to encrypt. Choose the password and press ${navigator.share ? 'Encrypt and send' : 'Encrypt'}.`
+          ) + altri
+        );
+        $('epw').focus();
+      }
+    }
+  } else if (testo) {
+    if (looksEnc(testo)) {
+      $('t-dec').click();
+      if (S.dfile) $('dclear').click();
+      $('dtext').value = testo;
+      $('dout').hidden = true;
+      document.body.classList.add('ricevuto');
+      msg('');
+      $('dpw').focus();
+    } else {
+      $('t-enc').click();
+      if (S.file) $('eclear').click();
+      $('etext').value = testo;
+      $('ealready').hidden = true;
+      msg(
+        tr(
+          'Testo arrivato. Scegli la password e cifralo.',
+          'Text received. Choose the password and encrypt it.'
+        )
+      );
+      $('epw').focus();
+    }
+  } else
+    msg(
+      tr(
+        'Non è arrivato nessun file. Riprova, oppure apri il file con «Oppure scegli un file».',
+        'No file arrived. Try again, or open the file with “Or choose a file”.'
+      ),
+      true
+    );
+}
+fromShare();
 
 setShareState();
 if (!(window.crypto && crypto.subtle))

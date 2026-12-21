@@ -65,6 +65,12 @@
 <p>Since version 4.14 the theme and text size chosen with <strong>Aa</strong> are remembered in your browser (local storage, not a cookie). They are not personal data and are not sent anywhere. They are cleared by going back to “Automatic” and 100%, or by clearing the site’s data.</p>
 <p>Since version 4.15 every page contains a rule (Content-Security-Policy) that forbids the browser to send data to any address and to run files that do not belong to the site. You can check it in the developer tools.</p>
 <p>If you install Lenumix as an app, the device keeps a copy of the pages to use them without a connection. Texts, files and passwords are not saved.</p>
+<p>Since version 4.16:</p>
+<ul class="plain">
+<li>the browser also keeps the number of visits (9 at most) and any “Not now”, only to suggest installing the app to people who come back. They are not sent anywhere;</li>
+<li>the camera turns on only when you tap <strong>Scan QR</strong>, with the browser’s permission, and turns off as soon as the code is read. The images are not saved or sent;</li>
+<li>files that arrive from the Android Share menu stay in the app’s storage on the phone and are deleted as soon as Lenumix opens them.</li>
+</ul>
 <p>If you write to <a href="mailto:info@lenumix.com">info@lenumix.com</a>, your address and message are used only to reply to you. Donations go through Ko-fi, which has its own rules: see <a href="donate.html">Donate</a>.</p>
 
 <h2 id="links">Links to encrypted messages</h2>
@@ -81,7 +87,8 @@
 <li><strong>Encryption</strong>AES-256-GCM, which encrypts and checks that the content has not been modified.</li>
 <li><strong>Key from the password</strong>PBKDF2 with SHA-256 and 600,000 iterations, to slow down anyone trying to guess the password. The password is normalised (Unicode NFC), so a phrase with accented letters gives the same key on every device.</li>
 <li><strong>Random values</strong>For each encryption, a 16-byte salt and a 12-byte initialisation vector, from the browser’s secure generator. The same text with the same password gives a different result every time.</li>
-<li><strong>Browser functions</strong>The cryptography is the browser’s own (Web Crypto). No third-party libraries and no hand-written cryptography.</li>
+<li><strong>Browser functions</strong>The cryptography is the browser’s own (Web Crypto). No third-party libraries and no hand-written cryptography. Since 4.16 the site includes two free libraries only to draw and read the password QR codes (<a href="../lib/LICENSE-qrcode-generator.txt">qrcode-generator</a> and <a href="../lib/LICENSE-jsQR.txt">jsQR</a>): they take no part in encryption and load only when needed.</li>
+<li><strong>Generated password</strong>Since 4.16 the <strong>Generate</strong> button picks 6 words from a list of 2048 (<a href="../lib/LICENSE-BIP39.txt">BIP-0039</a>) with the browser’s secure generator: about 66 bits, that is more than 70 billion billion combinations, and each one has to be tried with 600,000 rounds of PBKDF2.</li>
 <li><strong>Integrity</strong>Header and content are authenticated together. With the wrong password, or a single changed byte, decryption fails and nothing is shown.</li>
 </ul>
 
@@ -95,13 +102,14 @@
 <li>initialisation vector (IV): 12 bytes;</li>
 <li>encrypted data with the AES-GCM authentication tag (16 bytes at the end).</li>
 </ul>
-<p>The first 37 bytes (up to the IV) are authenticated. Once decrypted, the content is: metadata length (4 bytes), metadata in JSON (type, and for files name and type) and the data. This is why the original file name cannot be seen from the <code>.crp</code>. Encrypted text, links and <code>.txt</code> files contain the same bytes as the <code>.crp</code> in Base64 (Base64URL in the link). The format has not changed since 4.9: content encrypted with earlier versions opens as before.</p>
+<p>The first 37 bytes (up to the IV) are authenticated. Once decrypted, the content is: metadata length (4 bytes), metadata in JSON (type, and for files name and type) and the data. This is why the original file name cannot be seen from the <code>.crp</code>. Since 4.16 not even the name of the <code>.crp</code> gives it away: it is <code>lenumix-</code> plus six random characters. Encrypted text, links and <code>.txt</code> files contain the same bytes as the <code>.crp</code> in Base64 (Base64URL in the link). The format has not changed since 4.9: content encrypted with earlier versions opens as before.</p>
 
 <h2 id="password">The password</h2>
 <ul class="plain">
 <li>It needs <strong>at least 12 characters</strong> (since version 4.7). A <strong>long phrase</strong> of several words is better than one word with a few numbers.</li>
 <li>Do not use a password you already use elsewhere: if it is discovered there, it no longer protects anything here either.</li>
-<li>Send it to the recipient on a <strong>different channel</strong> from the message.</li>
+<li>The easiest way is <strong>Generate</strong> (since version 4.16). To choose it yourself: <a href="guide.html#password">tips in the Guide</a>.</li>
+<li>Send it to the recipient on a <strong>different channel</strong> from the message, or in person with the <a href="guide.html#qr">QR code</a>.</li>
 <li>Lenumix does not store it and cannot recover it.</li>
 </ul>
 
@@ -115,13 +123,13 @@
 </ul>
 
 <h2 id="verify">Can it be checked?</h2>
-<p>No outside expert has carried out a security audit of Lenumix yet. The code is public, though: the encryption engine is in <a href="../lenumix.js">lenumix.js</a> and the format is described above. Since version 4.10 it is free software (<a href="project.html#license">GNU AGPL-3.0</a>), so anyone can study and modify it. If you find a mistake or a weak point, write to <a href="mailto:info@lenumix.com">info@lenumix.com</a>.</p>
+<p>No outside expert has carried out a security audit of Lenumix yet. The code is public, though: the encryption engine is in <a href="../lenumix.js">lenumix.js</a> and the format is described above. Since version 4.10 it is free software (<a href="project.html#license">GNU AGPL-3.0</a>), so anyone can study and modify it. The code and every published version are on GitHub: <a href="https://github.com/Meli-tech81/lenumix">github.com/Meli-tech81/lenumix</a>. If you find a mistake or a weak point, write to <a href="mailto:info@lenumix.com">info@lenumix.com</a>.</p>
 
 <p><a class="cta" href="index.html">Try the tool</a></p>
 </main>
 <footer>
 <p>Texts, files and passwords stay on your device.</p>
-<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="project.html#news">v4.15 &middot; What’s new</a> &middot; <a href="project.html#license">Free software AGPL-3.0</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact and credits</a></p>
+<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="project.html#news">v4.16 &middot; What’s new</a> &middot; <a href="project.html#license">Free software AGPL-3.0</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact and credits</a></p>
 </footer>
 </div>
 <script src="../pwa.js" defer></script>
