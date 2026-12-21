@@ -288,6 +288,7 @@ for (const t in tabs)
       $(tabs[x]).hidden = x != t;
     }
     if (t == 'enc') document.body.classList.remove('ricevuto');
+    hidePws();
     msg('');
   };
 // frecce sinistra/destra tra le schede
@@ -334,13 +335,17 @@ $('etodec').onclick = () => {
   );
   $('dpw').focus();
 };
-for (const p of ['e', 'd'])
-  $(p + 'show').onclick = () => {
-    const i = $(p + 'pw'),
-      h = i.type == 'password';
-    i.type = h ? 'text' : 'password';
-    $(p + 'show').textContent = h ? tr('Nascondi', 'Hide') : tr('Mostra', 'Show');
-  };
+// password: nascosta di base, visibile solo quando serve (Mostra, Genera)
+function showPw(p, on) {
+  $(p + 'pw').type = on ? 'text' : 'password';
+  $(p + 'show').textContent = on ? tr('Nascondi', 'Hide') : tr('Mostra', 'Show');
+}
+const hidePws = () => ['e', 'd'].forEach(p => showPw(p, false));
+for (const p of ['e', 'd']) $(p + 'show').onclick = () => showPw(p, $(p + 'pw').type == 'password');
+// uscendo dall'app o cambiando scheda del browser, chi riprende il telefono non la vede
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) hidePws();
+});
 $('epw').oninput = () => {
   const n = $('epw').value.length;
   $('estr').textContent =
@@ -455,6 +460,7 @@ async function encrypt(btn, label) {
         ? tr('File cifrato. Salvalo come .crp.', 'File encrypted. Save it as .crp.')
         : tr('Testo cifrato. Copialo o condividilo.', 'Text encrypted. Copy or share it.')
     );
+    showPw('e', false);
     return true;
   } catch (e) {
     msg(tr('Errore durante la cifratura: ', 'Error while encrypting: ') + e.message, true);
@@ -550,8 +556,7 @@ $('egen').onclick = async () => {
     msg(tr('Impossibile generare la password: ', 'Could not generate the password: ') + e.message, true);
     return;
   }
-  $('epw').type = 'text';
-  $('eshow').textContent = tr('Nascondi', 'Hide');
+  showPw('e', true);
   $('estr').textContent = tr(
     'Password generata qui, sul tuo dispositivo: 6 parole a caso. Annotala o tienila sotto mano, perché va mandata a parte a chi riceve.',
     'Password generated here, on your device: 6 random words. Write it down or keep it at hand, because it has to be sent separately to the recipient.'
@@ -645,6 +650,7 @@ async function scanQr() {
     cx = cv.getContext('2d', { willReadFrequently: true });
   const found = t => {
     stopScan();
+    showPw('d', false);
     $('dpw').value = t;
     msg(
       tr('Password letta dal QR. Ora premi Decifra.', 'Password read from the QR code. Now press Decrypt.')
@@ -753,6 +759,7 @@ $('dgo').onclick = async () => {
       $('dfname').textContent = `${r.meta.n} (${(r.data.length / 1024).toFixed(1)} KB)`;
     }
     msg(tr('Decifrato correttamente.', 'Decrypted successfully.'));
+    showPw('d', false);
   } catch (e) {
     $('dout').hidden = true;
     msg(e.message, true);
