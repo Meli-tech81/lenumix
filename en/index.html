@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Lenumix v4.15 - © 2026 Mameli Traversi · SPDX-License-Identifier: AGPL-3.0-only -->
+<!-- Lenumix v4.16 - © 2026 Mameli Traversi · SPDX-License-Identifier: AGPL-3.0-only -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -40,7 +40,7 @@
   "browserRequirements": "Requires an up-to-date browser with Web Crypto, over HTTPS",
   "inLanguage": "en",
   "isAccessibleForFree": true,
-  "softwareVersion": "4.15",
+  "softwareVersion": "4.16",
   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
   "license": "https://www.lenumix.com/LICENSE",
   "author": {"@type": "Person", "name": "Mameli Traversi"}
@@ -85,15 +85,15 @@
 <div><div class="row"><button id="epick" type="button">Or choose a file</button><input id="efile" type="file" hidden><span class="hint">up to 150 MB</span></div>
 <p class="hint" id="efilehint">PDF, Word, photos and any other document too: you get an encrypted <strong>.crp</strong> file, the original stays as it is.</p></div>
 <div class="chip" id="echip" hidden><span id="ename"></span><button id="eclear" type="button">Remove</button></div>
-<div><label for="epw">Password</label>
-<div class="row"><input id="epw" type="password" autocomplete="new-password"><button id="eshow" type="button">Show</button></div>
+<div><div class="pwhead"><label for="epw">Password</label><button id="egen" class="mini" type="button">Generate</button></div>
+<div class="row"><input id="epw" type="password" autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="eshow" type="button">Show</button></div>
 <p class="hint" id="estr">At least 12 characters, a long phrase is better. Without the password the content cannot be recovered.</p></div>
-<button class="pri" id="ego" type="button">Encrypt</button>
+<div class="row"><button class="pri" id="esend" type="button" hidden>Encrypt and send</button><button class="pri" id="ego" type="button">Encrypt</button></div>
 <div id="eout" hidden>
 <div id="etxtout"><label for="eres">Message to send</label><textarea id="eres" readonly></textarea></div>
 <p class="hint" id="ehint"></p>
 <div class="row mt8"><button id="ecopy" type="button">Copy</button><button id="eshare" type="button">Share</button><button id="esave" type="button">Save .crp</button></div>
-<div class="pwbox" id="epwbox"><strong>🔑 Now send the password separately</strong>In person, with a phone call or on another app. Never in the same message or the same chat.</div>
+<div class="pwbox" id="epwbox"><strong>🔑 Now send the password separately</strong>In person, with a phone call or on another app. Never in the same message or the same chat. If you are together, show it as a QR code: the recipient scans it with Lenumix.<div class="row mt8"><button id="eqr" type="button">Show the password as a QR code</button></div></div>
 </div>
 </section>
 
@@ -101,8 +101,8 @@
 <div id="dtextwrap"><label for="dtext">Encrypted text</label><textarea id="dtext" placeholder="Paste the encrypted message you received here, even the whole thing…"></textarea></div>
 <div class="row" id="dpickrow"><button id="dpick" type="button">Or choose a .crp or .txt file</button><input id="dfile" type="file" hidden><span class="hint">up to 150 MB</span></div>
 <div class="chip" id="dchip" hidden><span id="dname"></span><button id="dclear" type="button">Remove</button></div>
-<div><label for="dpw">Password</label>
-<div class="row"><input id="dpw" type="password" autocomplete="current-password"><button id="dshow" type="button">Show</button></div></div>
+<div><div class="pwhead"><label for="dpw">Password</label><button id="dscan" class="mini" type="button" hidden>Scan QR</button></div>
+<div class="row"><input id="dpw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="dshow" type="button">Show</button></div></div>
 <button class="pri" id="dgo" type="button">Decrypt</button>
 <div id="dout" hidden>
 <div id="dtxtout"><label for="dres">Decrypted text</label><textarea id="dres" readonly></textarea><div class="row mt8"><button id="dcopy" type="button">Copy</button></div></div>
@@ -117,7 +117,26 @@
 <div class="row"><button class="pri" id="dok" type="button">Got it</button><button id="dtxt" type="button" hidden>Share as .txt file</button><a href="guide.html#sharing">Read the guide</a></div>
 </dialog>
 
+<dialog id="qrdlg" aria-labelledby="qrdlgt">
+<h2 id="qrdlgt">The password as a QR code</h2>
+<canvas id="qrcv" width="264" height="264" role="img" aria-label="QR code with the password"></canvas>
+<p class="hint">The recipient opens Lenumix, <strong>Decrypt</strong> tab, and taps <strong>Scan QR</strong>. In person only: don’t photograph it and don’t send it in a chat.</p>
+<div class="row"><button class="pri" id="qrok" type="button">Close</button></div>
+</dialog>
+
+<dialog id="scandlg" aria-labelledby="scandlgt">
+<h2 id="scandlgt">Scan the password QR code</h2>
+<video id="scanv" playsinline muted></video>
+<p class="hint">The camera is only used to read the code: the images stay on your device.</p>
+<div class="row"><button id="scanno" type="button">Cancel</button></div>
+</dialog>
+
 <p id="msg" role="status" aria-live="polite"></p>
+<aside class="installa" id="installa" aria-labelledby="installat" hidden>
+<p><strong id="installat">Use Lenumix often?</strong> Install it as an app: it opens with one tap and works offline too.</p>
+<p id="installios" hidden>On iPhone and iPad, in Safari: tap <strong>Share</strong> and then <strong>Add to Home Screen</strong>.</p>
+<div class="row"><button class="pri" id="installsi" type="button" hidden>Install</button><button id="installno" type="button">Not now</button></div>
+</aside>
 <section class="passi" aria-labelledby="passit">
 <h2 id="passit">How it works, in 3 steps</h2>
 <ol>
@@ -138,11 +157,11 @@
 </section>
 <footer>
 <p>Texts, files and passwords stay on your device.</p>
-<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="project.html#news">v4.15 &middot; What’s new</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact and credits</a></p>
+<p>&copy; 2026 Mameli Traversi &middot; Lenumix <a href="project.html#news">v4.16 &middot; What’s new</a> &middot; <a href="accessibility.html">Accessibility</a> &middot; <a href="contact.html">Contact and credits</a></p>
 <details>
 <summary>Privacy and license</summary>
 <p><strong>Privacy.</strong> The site uses no cookies, no tracking and no external services. <a href="security.html#privacy">Full privacy notice</a></p>
-<p><strong>License.</strong> Free software under the GNU AGPL-3.0 license, provided without warranty. <a href="project.html#license">What it allows</a> &middot; <a href="../LICENSE">Full text</a></p>
+<p><strong>License.</strong> Free software under the GNU AGPL-3.0 license, provided without warranty. <a href="project.html#license">What it allows</a> &middot; <a href="../LICENSE">Full text</a> &middot; <a href="https://github.com/Meli-tech81/lenumix/releases">Code and releases on GitHub</a></p>
 </details>
 </footer>
 </main>
